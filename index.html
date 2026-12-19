@@ -941,7 +941,7 @@ section.glede.map{padding:40px 0 20px!important}
 .gsend b{font-weight:500}.gsend.has{background:#f3e9dc;color:#3b2417;border-radius:30px;padding:9px 14px}
 .fbhint{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:60;width:min(560px,92vw);display:flex;gap:14px;align-items:center;background:#3b2417;color:#f3ebe0;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px #0004;font:300 14px/1.6 Rubik}
 .fbhint[hidden]{display:none}
-.fbhint p{margin:0}.fbhint b{font-weight:500;color:#fff}.fbhint span{border:1px solid #f3ebe066;border-radius:10px;padding:0 6px}
+.fbhint p{margin:0}.fbhint b{font-weight:500;color:#fff}.fbhint span:not([data-autonote]){border:1px solid #f3ebe066;border-radius:10px;padding:0 6px}
 .fbhint button{flex:none;background:#f3ebe0;color:#3b2417;border:0;border-radius:20px;padding:9px 16px;font:500 14px Rubik;cursor:pointer}
 #loves .fbs{display:block;margin:10px 0;font-size:15px;line-height:1.7}#loves .fbs b{display:block}
 @media(max-width:600px){.fb{padding:14px 4vw;gap:10px}.fbq{flex-basis:100%;text-align:center}.fb button{min-height:42px;padding:0 13px}.fbhint{top:64px;flex-direction:column;align-items:stretch;text-align:center}}
@@ -970,6 +970,9 @@ section.glede.map{padding:40px 0 20px!important}
 /* coming-soon toast */
 .soon{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);z-index:70;max-width:min(420px,90vw);background:#3b2417;color:#f3ebe0;font:400 14px/1.5 Rubik;padding:11px 18px;border-radius:14px;box-shadow:0 10px 28px #0005;opacity:0;pointer-events:none;transition:.25s;text-align:center}
 .soon.on{opacity:1;transform:translate(-50%,0)}
+
+.fbok{flex-basis:100%;text-align:center;font:400 12px Rubik;color:#4f7a3f;opacity:0;transition:.3s;height:0;margin-top:-6px}.fbok.on{opacity:1;height:auto}
+.autosave{background:#e4eedc;color:#2d4a22;border-radius:10px;padding:12px 16px;font:400 15px/1.6 Rubik}
 </style>
 </head>
 <body>
@@ -1085,6 +1088,7 @@ section.glede.map{padding:40px 0 20px!important}
 <div class="page" id="send"><div class="in">
  <h1>הערות על הגלריה</h1>
  <p class="lead">מה עובד, מה לשנות, מה חסר. כל הערה עוזרת.</p>
+ <p class="autosave" data-autosave hidden>✓ כל מה שסימנתם וכתבתם נשמר ומגיע אלינו אוטומטית. אין צורך לשלוח, אבל אפשר גם לשלוח בוואטסאפ או במייל.</p>
  <p class="lead" id="loves" style="font-size:16px"></p>
  <label class="f">מה עובד? (לא חובה)<textarea id="good"></textarea></label>
  <label class="f">מה לשנות או להוסיף? (לא חובה)<textarea id="change" placeholder="למשל: עוד עולם לגן, פחות כהה, תמונה אחרת בפתיחה…"></textarea></label>
@@ -1101,7 +1105,7 @@ section.glede.map{padding:40px 0 20px!important}
  <aside class="wl" data-wl hidden><div class="wlh"><h3>רשימת המשאלות שלי</h3><button type="button" data-wlclose aria-label="סגירה">×</button></div>
   <ul data-wllist></ul>
   <div class="wlf"><button type="button" class="wlall" data-wlall>הוספת כל הרשימה לסל</button><div class="wlclub"><h4>לפעמים משאלות מתגשמות.</h4><p>הצטרפו למועדון שלנו, ונעדכן אתכם על פריטים דומים, מבצעים וקולקציות חדשות.</p><form data-club><input type="email" required placeholder="כתובת המייל שלך" aria-label="כתובת מייל"><button type="submit">הצטרפות</button></form></div></div></aside>
-<div class="fbhint" data-fbhint hidden><p><b>נשמח לשמוע מה דעתך.</b> מתחת לכל חלק בעמוד יש <span>אהבתי</span> / <span>לא אהבתי</span>, ואפשר גם להוסיף הערה. בסוף לוחצים "שליחת משוב" למטה.</p><button type="button" data-fbhx aria-label="סגירה">הבנתי</button></div>
+<div class="fbhint" data-fbhint hidden><p><b>נשמח לשמוע מה דעתך.</b> מתחת לכל חלק בעמוד יש <span>אהבתי</span> / <span>לא אהבתי</span>, ואפשר גם להוסיף הערה. <span data-autonote>בסוף לוחצים "שליחת משוב" למטה.</span></p><button type="button" data-fbhx aria-label="סגירה">הבנתי</button></div>
 <nav class="guide" id="guide"><a href="#gallery" id="gG">גלריה</a><a href="#maroc" id="gM">מרוקו</a><a href="#bali" id="gB">באלי</a><button class="love" id="gLove" aria-pressed="false" style="display:none">♥ אהבתי</button><a href="#send" class="gsend">שליחת משוב <b data-fbcount></b></a></nav>
 
 <script>
@@ -1418,16 +1422,16 @@ function fbInit(r,v,i){if(!r||!window.FBNAME)return;const pid=r.id;r.querySelect
  fbCount();setTimeout(()=>typeof buildTrails==='function'&&buildTrails(),80)}
 function fbWl(){const w=$('[data-wl]');if(!w||w.querySelector('.fb'))return;w.querySelector('.wlf').insertAdjacentHTML('beforeend',fbBar('wl','רשימת המשאלות'))}
 function fbCount(){const n=Object.values(st.fb).filter(f=>f.v||f.t).length;$$('[data-fbcount]').forEach(b=>{b.textContent=n?'('+n+')':''});const g=$('.gsend');g&&g.classList.toggle('has',!!n)}
-function fbSet(bar,patch){const k=bar.dataset.fbk;const f=st.fb[k]=Object.assign(st.fb[k]||{},patch,{n:bar.dataset.fbname});if(!f.v&&!f.t)delete st.fb[k];save();fbCount()}
+function fbSet(bar,patch){const k=bar.dataset.fbk;const f=st.fb[k]=Object.assign(st.fb[k]||{},patch,{n:bar.dataset.fbname});const it={k,n:f.n,v:f.v||'',t:f.t||''};if(!f.v&&!f.t)delete st.fb[k];save();fbCount();syncQ(it);fbSaved(bar)}
 document.addEventListener('click',e=>{const t=e.target;const b=t.closest('[data-fbv]');if(b){e.preventDefault();e.stopPropagation();const bar=b.closest('.fb'),on=b.getAttribute('aria-pressed')!=='true';bar.querySelectorAll('[data-fbv]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));fbSet(bar,{v:on?b.dataset.fbv:''});if(on&&b.dataset.fbv==='n'){const ta=bar.querySelector('[data-fbt]');ta.hidden=false;bar.querySelector('[data-fbc]').setAttribute('aria-pressed',true)}return}
  const c=t.closest('[data-fbc]');if(c){e.preventDefault();e.stopPropagation();const ta=c.closest('.fb').querySelector('[data-fbt]');ta.hidden=!ta.hidden;c.setAttribute('aria-pressed',!ta.hidden);if(!ta.hidden)ta.focus();return}
- if(t.closest('[data-fbhx]')){st.hint=1;save();$('[data-fbhint]').hidden=true}},true);
+ if(t.closest('[data-fbhx]')){st.hint2=1;save();$('[data-fbhint]').hidden=true}},true);
 document.addEventListener('input',e=>{const ta=e.target.closest('[data-fbt]');if(ta)fbSet(ta.closest('.fb'),{t:ta.value.trim()})});
 function fbList(v){return Object.values(st.fb).filter(f=>f.v===v).map(f=>f.n)}
 function fbTxt(){const y=fbList('y'),n=fbList('n'),t=Object.values(st.fb).filter(f=>f.t);let o=`אהבתי: ${y.join(' | ')||'-'}\nלא אהבתי: ${n.join(' | ')||'-'}`;if(t.length)o+='\nהערות לפי חלקים:\n'+t.map(f=>`• ${f.n}: ${f.t}`).join('\n');return o}
 function fbHTML(){const y=fbList('y'),n=fbList('n'),t=Object.values(st.fb).filter(f=>f.t);if(!y.length&&!n.length&&!t.length)return 'עוד לא סימנתם כלום. אפשר לחזור לעמודים ולסמן "אהבתי" או "לא אהבתי" מתחת לכל חלק.';
  return `<span class="fbs"><b>אהבתי (${y.length})</b>${y.map(esc).join('<br>')||'-'}</span><span class="fbs"><b>לא אהבתי (${n.length})</b>${n.map(esc).join('<br>')||'-'}</span>${t.length?`<span class="fbs"><b>הערות</b>${t.map(f=>esc(f.n)+': '+esc(f.t)).join('<br>')}</span>`:''}`}
-$('[data-fbhint]').hidden=!!st.hint;fbCount();
+$('[data-fbhint]').hidden=!!st.hint2;fbCount();
 
 /* ===== links that are not built yet: say so ===== */
 const SOONMSG=[[/חיפוש/,'החיפוש יעבוד בגרסה הבאה.'],[/החשבון/,'אזור החשבון ייבנה בהמשך.'],[/^סל/,'עמוד הסל והתשלום ייבנו בהמשך. בינתיים הפריטים נשמרים בסל.'],[/האומנים/,'עמוד האומנים ייבנה בהמשך.']];
@@ -1438,6 +1442,21 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.id|
  const data=[...a.attributes].some(x=>x.name.startsWith('data-')&&x.name!=='data-ci');
  if(hashOk||ext||data)return;
  e.preventDefault();const txt=a.textContent.trim();const m=(SOONMSG.find(([r])=>r.test(txt))||[0,(txt?'העמוד "'+txt.replace(/\s+/g,' ').slice(0,30)+'" ייבנה בהמשך. בינתיים אפשר לראות את קרמיקה.':'החלק הזה ייבנה בהמשך. זה עדיין אב טיפוס.')])[1];soon(m)});
+
+/* ===== auto-save feedback to Google Sheets ===== */
+const FB_URL='https://script.google.com/macros/s/AKfycbwFP9Uj4iC8m410-EEPnS9N60bAGIcG_TMYsCD7LCl8iF2ibsznkCIHHsWdiLITGrU/exec';
+st.vid=st.vid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8));save();
+const SQ={};let sqT;
+function syncQ(it){if(!FB_URL)return;SQ[it.k]=it;clearTimeout(sqT);sqT=setTimeout(syncFlush,1200)}
+function syncFlush(beacon){if(!FB_URL)return;const items=Object.values(SQ);if(!items.length)return;for(const k in SQ)delete SQ[k];
+ const body=JSON.stringify({vid:st.vid,name:(st.form||{}).nm||'',dev:innerWidth<860?'טלפון':'מחשב',items});
+ if(beacon&&navigator.sendBeacon){navigator.sendBeacon(FB_URL,new Blob([body],{type:'text/plain'}));return}
+ fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}
+addEventListener('pagehide',()=>syncFlush(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)syncFlush(true)});
+function fbSaved(bar){if(!FB_URL||!bar)return;let m=bar.querySelector('.fbok');if(!m){m=document.createElement('small');m.className='fbok';bar.appendChild(m)}m.textContent='נשמר ✓';m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),1800)}
+// the general form on the send page goes to the sheet too
+$('#send').addEventListener('input',e=>{if(!FB_URL)return;const id=e.target.id;if(id==='good')syncQ({k:'general/good',n:'כללי · מה עובד',v:'',t:e.target.value.trim()});if(id==='change')syncQ({k:'general/change',n:'כללי · מה לשנות',v:'',t:e.target.value.trim()});if(id==='nm')syncQ({k:'general/name',n:'כללי · שם',v:'',t:''})});
+if(FB_URL){$$('[data-autonote]').forEach(x=>x.textContent='הכול נשמר ומגיע אלינו אוטומטית, אין צורך לשלוח.');$('[data-autosave]').hidden=false}
 
 show(location.hash.slice(1));
 </script>
