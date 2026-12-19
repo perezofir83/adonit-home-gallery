@@ -1186,8 +1186,9 @@ const SCENES=[
  {id:'28059307',ar:1.5,n:'שולחן ארוך לאור נרות',pl:[[50.3,74.5,27,29.5,0]],f:'sepia(.45) saturate(1.3) brightness(.82)'}];
 SCENES.splice(0,SCENES.length,...SCENES.filter(s=>['5957134','8581408','18958014','41424588'].includes(s.id)));
 let PLATE='plate';
-const sceneHTML=s=>`<div class="scene" style="--ar:${s.ar};background-image:url(img/scenes/${s.id}.jpg)">${s.pl.map(q=>`<img class="pl" alt="" src="img/cut/${PLATE}.webp" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%;--r:${q[4]}deg;filter:${s.f||'none'} drop-shadow(0 6px 8px #0006)">`).join('')}</div>`;
-function setPlate(m){PLATE=m;$$('img.pl').forEach(i=>i.src=`img/cut/${m}.webp`);$$('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===m))}
+addEventListener('load',()=>setTimeout(()=>SCENES.forEach(x=>['plate','plate2','plate3'].forEach(m=>{const i=new Image();i.src=`img/scenes/baked/${x.id}_${m}.jpg`})),1500));
+const sceneHTML=s=>`<div class="scene" data-sid="${s.id}" style="--ar:${s.id==='18958014'?1800/1032:s.ar};background-image:url(img/scenes/baked/${s.id}_${PLATE}.jpg)"></div>`;
+function setPlate(m){PLATE=m;$$('.scene[data-sid]').forEach(d=>d.style.backgroundImage=`url(img/scenes/baked/${d.dataset.sid}_${m}.jpg)`);$$('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===m))}
 const pm=()=>`<div class="pmsel">${['plate','plate2','plate3'].map((m,j)=>`<button type="button" data-pm="${m}" aria-pressed="${m===PLATE}" aria-label="צלחת ${j+1}" style="background-image:url(img/cut/${m}.webp)"></button>`).join('')}</div>`;
 $$('[data-spread]').forEach(e=>{e.className='spread';e.style.height=(SCENES.length*90+60)+'vh';e.innerHTML=`<div class="st">${SCENES.map(s=>`<div class="layer">${sceneHTML(s)}</div>`).join('')}<span class="vig"></span><div class="cap"><small>פריט אחד · ${SCENES.length} שולחנות ערוכים</small><h2>צלחת הגשה צבועה ביד</h2></div><div class="sname"><b>גללו, והשולחן מתחלף · החליפו צלחת:</b>${pm()}<span></span></div><div class="bar2">${SCENES.map(()=>'<i></i>').join('')}</div></div>`});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b)setPlate(b.dataset.pm)});
