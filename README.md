@@ -1,1 +1,3 @@
-# adonit-home-gallery
+# ADONIT HOME · הגלריה
+
+אב טיפוס לצפייה ולמשוב. התמונות מ-Pexels, להמחשה בלבד.
