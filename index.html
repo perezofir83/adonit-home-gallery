@@ -945,6 +945,7 @@ section.glede.map{padding:40px 0 20px!important}
 .fbhint button{flex:none;background:#f3ebe0;color:#3b2417;border:0;border-radius:20px;padding:9px 16px;font:500 14px Rubik;cursor:pointer}
 #loves .fbs{display:block;margin:10px 0;font-size:15px;line-height:1.7}#loves .fbs b{display:block}
 @media(max-width:600px){.fb{padding:14px 4vw;gap:10px}.fbq{flex-basis:100%;text-align:center}.fb button{min-height:42px;padding:0 13px}.fbhint{top:64px;flex-direction:column;align-items:stretch;text-align:center}}
+.hpick{display:none!important}
 </style>
 </head>
 <body>
@@ -1184,11 +1185,11 @@ const HEROES=[['27059629','סלון עם שולחן עץ ושטיח קש','cente
 function hero(i){i=HEROES[i]?i:0;st.hero=i;save();const h=HEROES[i],im=$('#fhimg');im.style.backgroundImage=`url(img/hero/${h[0]}.jpg)`;im.style.backgroundPosition=h[2];$$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===i))}
 $('[data-hpick]').innerHTML=HEROES.map((h,i)=>`<button type="button" data-h="${i}" title="${h[1]}" aria-label="${h[1]}" style="background-image:url(img/hero/${h[0]}.jpg)"></button>`).join('');
 $('[data-hpick]').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)hero(+b.dataset.h)});
-hero(st.hero||0);
+hero(0);
 function rt(v){st.rt=v;save();$('.ftxt h1').classList.toggle('rnd',!!v);$$('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rt===v))}
-$$('[data-rt]').forEach(b=>b.onclick=()=>rt(+b.dataset.rt));rt(st.rt??1);
+$$('[data-rt]').forEach(b=>b.onclick=()=>rt(+b.dataset.rt));rt(1);
 function ver(v){st.ver=v;save();$('#gallery').dataset.ver=v;$$('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===v));if(typeof buildTrails==='function'){setTimeout(buildTrails,60);setTimeout(buildTrails,600)}typeof fbInit==='function'&&fbInit($('#gallery'),'home')}
-$$('[data-ver]').forEach(b=>b.onclick=()=>ver(b.dataset.ver));ver(st.ver||'s');
+$$('[data-ver]').forEach(b=>b.onclick=()=>ver(b.dataset.ver));ver('s');
 /* trails: dotted path revealed as you scroll, like walking from place to place */
 const lay=e=>{let x=0,y=0,el=e;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {left:x,top:y,width:e.offsetWidth,height:e.offsetHeight,right:x+e.offsetWidth}};
 function buildTrails(){$$('.trail').forEach((t,k)=>{const w=t.clientWidth;if(!w||!t.offsetParent)return;const tr=lay(t);
@@ -1214,7 +1215,7 @@ let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es
 
 // notes
 const lovesTxt=()=>Object.keys(st.love||{}).filter(k=>st.love[k]).map(k=>NAMES[k]).join(', ')||'אין';
-function msg(){return `אדונית הום · הערות על הגלריה\nשם: ${$('#nm').value||''}\n${fbTxt()}\nתמונת הפתיחה שבחרתי: ${HEROES[st.hero||0][1]}\nכותרת הפתיחה: ${(st.rt??1)?'עגולה':'חדה'}\nמה עובד: ${$('#good').value||'-'}\nמה לשנות: ${$('#change').value||'-'}`}
+function msg(){return `אדונית הום · הערות על הגלריה\nשם: ${$('#nm').value||''}\n${fbTxt()}\nמה עובד: ${$('#good').value||'-'}\nמה לשנות: ${$('#change').value||'-'}`}
 function upd(){st.form={g:$('#good').value,c:$('#change').value,nm:$('#nm').value};save();const t=msg();
  $('#wa').href=`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(t)}`;$('#ml').href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('אדונית הום · הערות על הגלריה')}&body=${encodeURIComponent(t)}`}
 function fillSend(){const f=st.form||{};$('#good').value=f.g||'';$('#change').value=f.c||'';$('#nm').value=f.nm||'';$('#loves').innerHTML=fbHTML();upd()}
