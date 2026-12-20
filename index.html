@@ -1003,8 +1003,9 @@ section.glede.map{padding:40px 0 20px!important}
 #gallery .gtiles{gap:6px}
 #gallery .gtiles .gtile{position:relative;overflow:hidden}
 #gallery .gtiles .ph{aspect-ratio:1/1}
-#gallery .gtiles .gtile .im::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,#2a170c00,#2a170c8c);pointer-events:none}
+#gallery .gtiles .gtile .im::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(180deg,#2a170c00,#2a170cb0);pointer-events:none}
 #gallery .gtiles .im{position:relative}
+#gallery .gtiles .ph{filter:sepia(.14) saturate(1.06) brightness(1.02)}
 #gallery .gtiles .gtile h3{position:absolute;left:0;right:0;bottom:7%;margin:0;padding:0 8px;text-align:center;color:#f6e7cf;text-shadow:0 1px 14px #0008;font:400 clamp(26px,2.4vw,40px)/1.15 var(--hf);pointer-events:none}
 @media(max-width:860px){#gallery .gtiles{gap:5px}#gallery .gtiles .gtile h3{font-size:19px;bottom:6%}}
 </style>
@@ -1149,7 +1150,7 @@ const OWNER_WA='972547712072',OWNER_EMAIL='perezofir@gmail.com',KEY='adonit-gall
 const PRODS=[['צלחת הגשה צבועה ביד','סאפי, מרוקו','340','p/prod-1','طبق','plate','m'],['סלסלת קש קלועה','אובוד, באלי','220','p/prod-a','','','b'],['שטיח צמר בעבודת יד','הרי האטלס, מרוקו','2,900','p/prod-b','زربية','','m'],['פנס נחושת מחורר','פאס, מרוקו','480','p/prod-c','فانوس','','m'],
  ['אגרטל חמר שרוף','מרוקו','420','souk-hero','مزهرية','vase','m'],['כוס תה מעוטרת','מרוקו','160','p/prod-e','كأس','glass','m'],['עציץ אבן מגולף','באלי','260','p/prod-f','','pot','b'],['ספסל עץ טיק','באלי','3,400','p/prod-g','','','b'],
  ['קערות צבועות ביד','סאפי, מרוקו','180','p/prod-2','زبدية','','m'],['כורסת ראטן','באלי','1,900','look/bal_chair','','','b'],['צלחות קש לקיר','באלי','140','look/bal_plates','','','b'],['קערות קרמיקה','פאס, מרוקו','120','p/prod-3','','','m']];
-const CATS=[['ריהוט, ספסלים ושולחנות','p/cat-1'],['שטיחים וטקסטיל','p/cat-2'],['כרבוליות ושמיכות','p/cat-3'],['קרמיקה','p/cat-4'],['אמייל','p/cat-5'],['נחושת ומתכת','p/cat-6'],['סלסלות וקש','p/cat-7'],['הגשה ואירוח','p/cat-8'],['דקורציה לבית ולגינה','p/cat-9'],['פריטים מרוקאיים','dar-arch','maroc'],['פריטים מבאלי','new/30947455','bali'],['מחברות, גלויות וגפרורים','p/cat-11'],['מארזים ומתנות','p/cat-12'],['חדשים','p/cat-13']];
+const CATS=[['ריהוט, ספסלים ושולחנות','p/cat-1'],['שטיחים וטקסטיל','tiles/rug'],['כרבוליות ושמיכות','p/cat-3'],['קרמיקה','tiles/cer'],['אמייל','p/cat-5'],['נחושת ומתכת','tiles/cop'],['סלסלות וקש','tiles/bas'],['הגשה ואירוח','tiles/srv'],['דקורציה לבית ולגינה','tiles/dec'],['פריטים מרוקאיים','dar-arch','maroc'],['פריטים מבאלי','new/30947455','bali'],['מחברות, גלויות וגפרורים','p/cat-11'],['מארזים ומתנות','p/cat-12'],['חדשים','p/cat-13']];
 const TILES=[3,1,5,6,7,8];
 const MARCH=[['קרמיקה מסאפי','p/cat-4'],['שטיחים מהאטלס','p/prod-b'],['פנסים ונחושת','p/prod-c'],['תה ואירוח','p/cat-8']];
 const bg=f=>`style="background-image:url(img/${f}.jpg)"`;
