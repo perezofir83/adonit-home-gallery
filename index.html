@@ -599,9 +599,9 @@ section.glede.map .trail.seam{position:absolute;left:0;right:0;top:-170px;height
 @media(max-width:860px){.fhero::after{height:110px}section.glede.map .trail.seam{top:-90px;height:calc(50.7% + 90px)}}
 
 /* white-cream page */
-#gallery.gal{background:#fcf9f4;background-image:none}
-section.glede.map{background:#fcf9f4!important}
-.fhero::after{background:linear-gradient(180deg,#fcf9f400 0%,#fcf9f440 45%,#fcf9f4f2 100%)}
+#gallery.gal{background:#f5ecdf;background-image:none}
+section.glede.map{background:#f5ecdf!important}
+.fhero::after{background:linear-gradient(180deg,#f5ecdf00 0%,#f5ecdf40 45%,#f5ecdff2 100%)}
 #gallery .gh:not(.over){background:#fcf9f4f2}
 
 /* ===== design critique fixes ===== */
@@ -655,11 +655,7 @@ section.glede.map{padding:40px 0 20px!important}
 .gstory .sign p{font:500 clamp(24px,2.2vw,30px)/1.45 "Playpen Sans Hebrew",cursive;margin:0 auto}
 .gstory .sign span{display:block;margin-top:12px;font:400 18px "Playpen Sans Hebrew",cursive;color:var(--soft)}
 .gtile .go{white-space:nowrap}
-/* category tiles: Moorish horseshoe arch, name at the neck */
-.gtiles .gtile{position:relative}
-.gtiles .gtile{--bh:64px}.gtiles .im{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20125%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M7%2C125%20L7%2C60%20C-5%2C36%2012%2C10%2050%2C0%20C88%2C10%20105%2C36%2093%2C60%20L93%2C125%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,linear-gradient(transparent 2px,#000 2px calc(48% - var(--bh)/2),transparent 0 calc(48% + var(--bh)/2),#000 0);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20125%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M7%2C125%20L7%2C60%20C-5%2C36%2012%2C10%2050%2C0%20C88%2C10%20105%2C36%2093%2C60%20L93%2C125%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat,linear-gradient(transparent 2px,#000 2px calc(48% - var(--bh)/2),transparent 0 calc(48% + var(--bh)/2),#000 0);mask-composite:intersect}
-.gtiles .gtile h3{position:absolute;left:0;right:0;top:48%;height:var(--bh);transform:translateY(-50%);margin:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;color:var(--brown);pointer-events:none}
-@media(max-width:860px){.gtiles .gtile{--bh:38px}.gtiles .gtile h3{font-size:24px}}
+
 
 /* 7+10 mobile */
 @media(max-width:860px){
@@ -982,6 +978,35 @@ section.glede.map{padding:40px 0 20px!important}
 
 .fhvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0}
 .fhvid.on{opacity:1}
+
+/* 2026-12-20 Nir & Ligal: one heading font (Bona Nova, as in the Morocco gallery), darker cream, classic square tiles */
+#gallery{--hf:"Bona Nova",serif}
+#gallery .ftxt h1{font:400 clamp(44px,5.2vw,86px)/1.08 var(--hf);filter:none!important}
+#gallery .rnd{filter:none!important}
+#gallery .gsh h2{font:400 clamp(36px,3.6vw,58px)/1.1 var(--hf)}
+#gallery .wt h2{font:400 clamp(44px,6vw,104px)/1.05 var(--hf)}
+#gallery .gfull h2{font:400 clamp(34px,3.6vw,58px)/1.15 var(--hf)}
+#gallery .gtile h3{font:400 clamp(28px,2.4vw,38px)/1.15 var(--hf)}
+#gallery .gobj h4{font:400 20px/1.25 var(--hf)}
+#gallery :is(.gmakers,.gstory) h2{font:400 clamp(38px,4vw,66px)/1.1 var(--hf)}
+#gallery .idx a{font:400 clamp(24px,2.4vw,36px)/1.2 var(--hf)}
+#gallery .gfoot h5{font:400 20px var(--hf)}
+#gallery .stage .right h1{font:400 clamp(40px,4.4vw,72px)/1.08 var(--hf)}
+#gallery .spread .cap h2{font:400 clamp(40px,4.6vw,76px)/1.08 var(--hf)}
+#gallery .glede h2.lt{font:400 clamp(32px,3vw,46px)/1.1 var(--hf);filter:none}
+#gallery .glede p.last{font:400 clamp(22px,2vw,28px)/1.2 var(--hf)}
+#gallery .pvr h1{font:400 clamp(34px,3.4vw,56px)/1.1 var(--hf)}
+#gallery .cbt h1{font:400 clamp(46px,5.6vw,92px)/1.05 var(--hf)}
+#gallery .cedit h3{font:400 30px/1.15 var(--hf)}
+.wlclub h4{font:400 24px/1.2 "Bona Nova",serif}
+/* category tiles: classic squares, name on the photo */
+#gallery .gtiles{gap:6px}
+#gallery .gtiles .gtile{position:relative;overflow:hidden}
+#gallery .gtiles .ph{aspect-ratio:1/1}
+#gallery .gtiles .gtile .im::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,#2a170c00,#2a170c8c);pointer-events:none}
+#gallery .gtiles .im{position:relative}
+#gallery .gtiles .gtile h3{position:absolute;left:0;right:0;bottom:7%;margin:0;padding:0 8px;text-align:center;color:#f6e7cf;text-shadow:0 1px 14px #0008;font:400 clamp(26px,2.4vw,40px)/1.15 var(--hf);pointer-events:none}
+@media(max-width:860px){#gallery .gtiles{gap:5px}#gallery .gtiles .gtile h3{font-size:19px;bottom:6%}}
 </style>
 </head>
 <body>
@@ -1103,7 +1128,7 @@ section.glede.map{padding:40px 0 20px!important}
  <label class="f">מה לשנות או להוסיף? (לא חובה)<textarea id="change" placeholder="למשל: עוד עולם לגן, פחות כהה, תמונה אחרת בפתיחה…"></textarea></label>
  <label class="f">שם<input type="text" id="nm"></label>
  <div class="acts"><a class="wa" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a id="ml">שליחה במייל</a><button id="cp" type="button">העתקה</button></div>
- <p class="credit">תמונות וסרטון הפתיחה: Pexels (רישיון חופשי). אלה תמונות להמחשה בלבד, לא מוצרים של אדונית הום.<br>גופנים: Karantina, Reem Kufi, Rubik (הגלריה) · Bona Nova, Aref Ruqaa, Alef (מרוקו) · Noto Serif Hebrew, Noto Serif Balinese, Cormorant, Playpen Sans (באלי). כולם מ-Google Fonts וחינמיים.</p>
+ <p class="credit">תמונות וסרטון הפתיחה: Pexels (רישיון חופשי). אלה תמונות להמחשה בלבד, לא מוצרים של אדונית הום.<br>גופנים: Bona Nova, Rubik (הגלריה) · Bona Nova, Aref Ruqaa, Alef (מרוקו) · Noto Serif Hebrew, Noto Serif Balinese, Cormorant, Playpen Sans (באלי). כולם מ-Google Fonts וחינמיים.</p>
 </div></div>
 
  <div class="lb" data-lb hidden><div class="lbin">
