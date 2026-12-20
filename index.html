@@ -973,6 +973,9 @@ section.glede.map{padding:40px 0 20px!important}
 
 .fbok{flex-basis:100%;text-align:center;font:400 12px Rubik;color:#4f7a3f;opacity:0;transition:.3s;height:0;margin-top:-6px}.fbok.on{opacity:1;height:auto}
 .autosave{background:#e4eedc;color:#2d4a22;border-radius:10px;padding:12px 16px;font:400 15px/1.6 Rubik}
+
+.fhvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0}
+.fhvid.on{opacity:1}
 </style>
 </head>
 <body>
@@ -988,7 +991,7 @@ section.glede.map{padding:40px 0 20px!important}
  <header class="gh over" id="gh"><div class="gh-row"><nav class="gh-side"><a>חיפוש</a><a data-jump="story">הסיפור</a></nav><a class="logo cream" href="#gallery" data-goto="home" role="img" aria-label="ADONIT HOME"></a><nav class="gh-side l"><a>החשבון שלי</a><a class="hwl" data-wlopen hidden>♡<span> רשימת המשאלות</span> <b data-wlcount>0</b></a><a class="hcart">סל (<b data-cartn>0</b>)</a></nav></div>
   <nav class="gcats" data-gcats></nav></header>
  <div data-view="home">
- <section class="fhero" id="fhero"><span class="ph" id="fhimg"></span><span class="shade"></span>
+ <section class="fhero" id="fhero"><span class="ph" id="fhimg"></span><video class="fhvid" id="fhvid" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video><span class="shade"></span>
   <div class="ftxt fade"><h1>להכניס הביתה<br>חלק מהעולם.</h1><p>פריטים עם סיפור. השראה מכל העולם.</p><a class="gbtn light" data-jump="gdeps">להיכנס לגלריה</a></div>
   <div class="hpick"><b>תמונת פתיחה</b><span data-hpick></span><span class="rt"><button data-rt="0">חד</button><button data-rt="1">עגול</button></span><span class="rt"><button data-ver="m">מפה</button><button data-ver="s">סליידים</button></span></div>
 </section>
@@ -1094,7 +1097,7 @@ section.glede.map{padding:40px 0 20px!important}
  <label class="f">מה לשנות או להוסיף? (לא חובה)<textarea id="change" placeholder="למשל: עוד עולם לגן, פחות כהה, תמונה אחרת בפתיחה…"></textarea></label>
  <label class="f">שם<input type="text" id="nm"></label>
  <div class="acts"><a class="wa" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a id="ml">שליחה במייל</a><button id="cp" type="button">העתקה</button></div>
- <p class="credit">תמונות: Pexels (רישיון חופשי). אלה תמונות להמחשה בלבד, לא מוצרים של אדונית הום.<br>גופנים: Karantina, Reem Kufi, Rubik (הגלריה) · Bona Nova, Aref Ruqaa, Alef (מרוקו) · Noto Serif Hebrew, Noto Serif Balinese, Cormorant, Playpen Sans (באלי). כולם מ-Google Fonts וחינמיים.</p>
+ <p class="credit">תמונות וסרטון הפתיחה: Pexels (רישיון חופשי). אלה תמונות להמחשה בלבד, לא מוצרים של אדונית הום.<br>גופנים: Karantina, Reem Kufi, Rubik (הגלריה) · Bona Nova, Aref Ruqaa, Alef (מרוקו) · Noto Serif Hebrew, Noto Serif Balinese, Cormorant, Playpen Sans (באלי). כולם מ-Google Fonts וחינמיים.</p>
 </div></div>
 
  <div class="lb" data-lb hidden><div class="lbin">
@@ -1458,6 +1461,9 @@ function fbSaved(bar){if(!FB_URL||!bar)return;let m=bar.querySelector('.fbok');i
 // the general form on the send page goes to the sheet too
 $('#send').addEventListener('input',e=>{if(!FB_URL)return;const id=e.target.id;if(id==='good')syncQ({k:'general/good',n:'כללי · מה עובד',v:'',t:e.target.value.trim()});if(id==='change')syncQ({k:'general/change',n:'כללי · מה לשנות',v:'',t:e.target.value.trim()});if(id==='nm')syncQ({k:'general/name',n:'כללי · שם',v:'',t:''})});
 if(FB_URL){$$('[data-autonote]').forEach(x=>x.textContent='הכול נשמר ומגיע אלינו אוטומטית, אין צורך לשלוח.');$('[data-autosave]').hidden=false}
+
+/* opening video: colorful souk (Pexels, free licence) */
+(function(){const v=$('#fhvid');if(!v)return;const m=matchMedia('(max-width:860px)').matches?'m':'d';v.poster=`img/video/souk-${m}.jpg`;v.src=`img/video/souk-${m}.mp4`;v.muted=true;const go=()=>v.play().catch(()=>{});v.addEventListener('canplay',()=>{v.classList.add('on');go()},{once:true});go()})();
 
 show(location.hash.slice(1));
 </script>
