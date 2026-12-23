@@ -753,6 +753,8 @@ section.glede.map{padding:40px 0 20px!important}
 #gallery[data-ver="s"] .fhero::after{display:none!important}
 #gallery[data-ver="s"] #glede,#gallery[data-ver="s"] .trail.vmap,#gallery[data-ver="m"] #wsl{display:none}
 #gallery[data-ver="s"] .gworlds,#gallery[data-ver="s"] .gsh h2.vm,#gallery[data-ver="m"] .gsh h2.vs{display:none}
+/* a small gap between the opening video and the slider */
+#gallery[data-ver="s"] .wsl{margin-top:24px}@media(max-width:860px){#gallery[data-ver="s"] .wsl{margin-top:14px}}
 .wsl{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1d120b}
 .ws{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;display:block;color:#fff;text-decoration:none}
 .ws.on{opacity:1;z-index:1}
@@ -926,27 +928,6 @@ section.glede.map{padding:40px 0 20px!important}
 #gallery [data-view=prod]:has(.pv){padding-top:0}#gallery [data-view=prod] .pv{padding-top:40px}
 
 /* ===== feedback bars ===== */
-.fb{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:14px 5vw;font:400 14px Rubik;color:#5a4030;background:#fcf9f4;border-top:1px dashed #7c4a2b33;border-bottom:1px dashed #7c4a2b33}
-.fbq b{font-weight:500;color:#3b2417}
-.fbb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.fb button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid #7c4a2b55;border-radius:20px;background:#fff;color:#3b2417;font:400 14px Rubik;cursor:pointer}
-.fb button i{width:15px;height:15px;border:1.5px solid #7c4a2b;border-radius:3px;display:inline-block;position:relative;flex:none}
-.fb button[data-fbv=y][aria-pressed=true]{background:#e4eedc;border-color:#4f7a3f;color:#2d4a22}
-.fb button[data-fbv=y][aria-pressed=true] i{background:#4f7a3f;border-color:#4f7a3f}
-.fb button[data-fbv=n][aria-pressed=true]{background:#f6e0da;border-color:#a2452f;color:#6e2615}
-.fb button[data-fbv=n][aria-pressed=true] i{background:#a2452f;border-color:#a2452f}
-.fb button[aria-pressed=true] i::after{content:"";position:absolute;right:3.5px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.fb .fbc{border-style:dashed}.fb .fbc[aria-pressed=true]{background:#efe4d4}
-.fb textarea{flex-basis:100%;max-width:560px;min-height:64px;padding:10px;border:1px solid #7c4a2b55;border-radius:8px;font:400 14px Rubik;background:#fff;color:#3b2417;resize:vertical}
-.fb textarea[hidden]{display:none}
-.wl .fb{padding:14px 0 0;margin-top:16px;border-bottom:0;background:none}
-.gsend b{font-weight:500}.gsend.has{background:#f3e9dc;color:#3b2417;border-radius:30px;padding:9px 14px}
-.fbhint{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:60;width:min(560px,92vw);display:flex;gap:14px;align-items:center;background:#3b2417;color:#f3ebe0;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px #0004;font:300 14px/1.6 Rubik}
-.fbhint[hidden]{display:none}
-.fbhint p{margin:0}.fbhint b{font-weight:500;color:#fff}.fbhint span:not([data-autonote]){border:1px solid #f3ebe066;border-radius:10px;padding:0 6px}
-.fbhint button{flex:none;background:#f3ebe0;color:#3b2417;border:0;border-radius:20px;padding:9px 16px;font:500 14px Rubik;cursor:pointer}
-#loves .fbs{display:block;margin:10px 0;font-size:15px;line-height:1.7}#loves .fbs b{display:block}
-@media(max-width:600px){.fb{padding:14px 4vw;gap:10px}.fbq{flex-basis:100%;text-align:center}.fb button{min-height:42px;padding:0 13px}.fbhint{top:64px;flex-direction:column;align-items:stretch;text-align:center}}
 .hpick{display:none!important}
 
 /* ===== mobile pass ===== */
@@ -973,7 +954,6 @@ section.glede.map{padding:40px 0 20px!important}
 .soon{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);z-index:70;max-width:min(420px,90vw);background:#3b2417;color:#f3ebe0;font:400 14px/1.5 Rubik;padding:11px 18px;border-radius:14px;box-shadow:0 10px 28px #0005;opacity:0;pointer-events:none;transition:.25s;text-align:center}
 .soon.on{opacity:1;transform:translate(-50%,0)}
 
-.fbok{flex-basis:100%;text-align:center;font:400 12px Rubik;color:#4f7a3f;opacity:0;transition:.3s;height:0;margin-top:-6px}.fbok.on{opacity:1;height:auto}
 .autosave{background:#e4eedc;color:#2d4a22;border-radius:10px;padding:12px 16px;font:400 15px/1.6 Rubik}
 
 .fhvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0}
@@ -1113,8 +1093,7 @@ section.glede.map{padding:40px 0 20px!important}
 <div class="page" id="send"><div class="in">
  <h1>הערות על הגלריה</h1>
  <p class="lead">מה עובד, מה לשנות, מה חסר. כל הערה עוזרת.</p>
- <p class="autosave" data-autosave hidden>✓ כל מה שסימנתם וכתבתם נשמר ומגיע אלינו אוטומטית. אין צורך לשלוח, אבל אפשר גם לשלוח בוואטסאפ או במייל.</p>
- <p class="lead" id="loves" style="font-size:16px"></p>
+ <p class="autosave" data-autosave hidden>✓ כל מה שכתבתם נשמר ומגיע אלינו אוטומטית. אין צורך לשלוח, אבל אפשר גם לשלוח בוואטסאפ או במייל.</p>
  <label class="f">מה עובד? (לא חובה)<textarea id="good"></textarea></label>
  <label class="f">מה לשנות או להוסיף? (לא חובה)<textarea id="change" placeholder="למשל: עוד עולם לגן, פחות כהה, תמונה אחרת בפתיחה…"></textarea></label>
  <label class="f">שם<input type="text" id="nm"></label>
@@ -1130,8 +1109,7 @@ section.glede.map{padding:40px 0 20px!important}
  <aside class="wl" data-wl hidden><div class="wlh"><h3>רשימת המשאלות שלי</h3><button type="button" data-wlclose aria-label="סגירה">×</button></div>
   <ul data-wllist></ul>
   <div class="wlf"><button type="button" class="wlall" data-wlall>הוספת כל הרשימה לסל</button><div class="wlclub"><h4>לפעמים משאלות מתגשמות.</h4><p>הצטרפו למועדון שלנו, ונעדכן אתכם על פריטים דומים, מבצעים וקולקציות חדשות.</p><form data-club><input type="email" required placeholder="כתובת המייל שלך" aria-label="כתובת מייל"><button type="submit">הצטרפות</button></form></div></div></aside>
-<div class="fbhint" data-fbhint hidden><p><b>נשמח לשמוע מה דעתך.</b> מתחת לכל חלק בעמוד יש <span>אהבתי</span> / <span>לא אהבתי</span>, ואפשר גם להוסיף הערה. <span data-autonote>בסוף לוחצים "שליחת משוב" למטה.</span></p><button type="button" data-fbhx aria-label="סגירה">הבנתי</button></div>
-<nav class="guide" id="guide"><a href="#gallery" id="gG">גלריה</a><a href="#maroc" id="gM">מרוקו</a><a href="#bali" id="gB">באלי</a><button class="love" id="gLove" aria-pressed="false" style="display:none">♥ אהבתי</button><a href="#send" class="gsend">שליחת משוב <b data-fbcount></b></a></nav>
+<nav class="guide" id="guide"><a href="#gallery" id="gG">גלריה</a><a href="#maroc" id="gM">מרוקו</a><a href="#bali" id="gB">באלי</a><button class="love" id="gLove" aria-pressed="false" style="display:none">♥ אהבתי</button><a href="#send" class="gsend">שליחת משוב</a></nav>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1220,7 +1198,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b
 function spreads(){$$('.page.on .spread').forEach(e=>{const r=e.getBoundingClientRect(),h=e.offsetHeight-innerHeight;let pr=Math.min(1,Math.max(0,-r.top/h));const j=Math.min(SCENES.length-1,Math.floor(pr*SCENES.length));
  e.querySelectorAll('.layer').forEach((l,x)=>l.classList.toggle('on',x===j));e.querySelectorAll('.bar2 i').forEach((l,x)=>l.classList.toggle('on',x===j));e.querySelector('.sname span').textContent=SCENES[j].n})}
 addEventListener('scroll',()=>requestAnimationFrame(spreads),{passive:true});
-function view(w,v,i){setTimeout(()=>typeof headSolid==='function'&&headSolid(),0);const r=$('#'+w);r.querySelector('[data-view=home]').hidden=v!=='home';const pv=r.querySelector('[data-view=prod]');pv.hidden=v!=='prod';if(v==='cat')window._fromCat=1;else if(v==='home')window._fromCat=0;const cv=r.querySelector('[data-view=cat]');if(cv){cv.hidden=v!=='cat';if(v==='cat'&&typeof catHTML==='function'){cv.innerHTML=catHTML();catInit(cv)}}if(v==='prod'){pv.innerHTML=prodHTML(w,i||0);stageInit(pv);typeof vizInit==='function'&&vizInit(pv)}scrollTo({top:0,behavior:'instant'});observe();spreads();window._pi=i;typeof fbInit==='function'&&fbInit(r,v,i)}
+function view(w,v,i){setTimeout(()=>typeof headSolid==='function'&&headSolid(),0);const r=$('#'+w);r.querySelector('[data-view=home]').hidden=v!=='home';const pv=r.querySelector('[data-view=prod]');pv.hidden=v!=='prod';if(v==='cat')window._fromCat=1;else if(v==='home')window._fromCat=0;const cv=r.querySelector('[data-view=cat]');if(cv){cv.hidden=v!=='cat';if(v==='cat'&&typeof catHTML==='function'){cv.innerHTML=catHTML();catInit(cv)}}if(v==='prod'){pv.innerHTML=prodHTML(w,i||0);stageInit(pv);typeof vizInit==='function'&&vizInit(pv)}scrollTo({top:0,behavior:'instant'});observe();spreads();window._pi=i}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),g=e.target.closest('[data-goto]'),w=e.target.closest('.page')?.id;
  if(p&&W.includes(w)){e.preventDefault();view(w,'prod',+p.dataset.p)}else if(g&&W.includes(w)){e.preventDefault();view(w,g.dataset.goto,0)}});
 
@@ -1242,7 +1220,7 @@ $('[data-hpick]').addEventListener('click',e=>{const b=e.target.closest('[data-h
 hero(0);
 function rt(v){st.rt=v;save();$('.ftxt h1').classList.toggle('rnd',!!v);$$('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rt===v))}
 $$('[data-rt]').forEach(b=>b.onclick=()=>rt(+b.dataset.rt));rt(1);
-function ver(v){st.ver=v;save();$('#gallery').dataset.ver=v;$$('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===v));if(typeof buildTrails==='function'){setTimeout(buildTrails,60);setTimeout(buildTrails,600)}typeof fbInit==='function'&&fbInit($('#gallery'),'home')}
+function ver(v){st.ver=v;save();$('#gallery').dataset.ver=v;$$('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ver===v));if(typeof buildTrails==='function'){setTimeout(buildTrails,60);setTimeout(buildTrails,600)}}
 $$('[data-ver]').forEach(b=>b.onclick=()=>ver(b.dataset.ver));ver('s');
 /* trails: dotted path revealed as you scroll, like walking from place to place */
 const lay=e=>{let x=0,y=0,el=e;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {left:x,top:y,width:e.offsetWidth,height:e.offsetHeight,right:x+e.offsetWidth}};
@@ -1269,10 +1247,10 @@ let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es
 
 // notes
 const lovesTxt=()=>Object.keys(st.love||{}).filter(k=>st.love[k]).map(k=>NAMES[k]).join(', ')||'אין';
-function msg(){return `אדונית הום · הערות על הגלריה\nשם: ${$('#nm').value||''}\n${fbTxt()}\nמה עובד: ${$('#good').value||'-'}\nמה לשנות: ${$('#change').value||'-'}`}
+function msg(){return `אדונית הום · הערות על הגלריה\nשם: ${$('#nm').value||''}\nמה עובד: ${$('#good').value||'-'}\nמה לשנות: ${$('#change').value||'-'}`}
 function upd(){st.form={g:$('#good').value,c:$('#change').value,nm:$('#nm').value};save();const t=msg();
  $('#wa').href=`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(t)}`;$('#ml').href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('אדונית הום · הערות על הגלריה')}&body=${encodeURIComponent(t)}`}
-function fillSend(){const f=st.form||{};$('#good').value=f.g||'';$('#change').value=f.c||'';$('#nm').value=f.nm||'';$('#loves').innerHTML=fbHTML();upd()}
+function fillSend(){const f=st.form||{};$('#good').value=f.g||'';$('#change').value=f.c||'';$('#nm').value=f.nm||'';upd()}
 $('#send').addEventListener('input',upd);
 $('#cp').onclick=()=>{navigator.clipboard.writeText(msg());$('#cp').textContent='הועתק ✓';setTimeout(()=>$('#cp').textContent='העתקה',1500)};
 /* ===== Morocco lookbook: inspiration gallery -> tagged items -> my list ===== */
@@ -1315,7 +1293,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const go=t.closest('[data-lbgo]');if(go){lbShow(LJ+ +go.dataset.lbgo);return}
  const sv=t.closest('[data-sv]');if(sv){e.preventDefault();e.stopPropagation();const i=+sv.dataset.sv;st.wish=inW(i)?st.wish.filter(x=>x!==i):[...st.wish,i];save();wlRender();return}
  const rm=t.closest('[data-wlrm]');if(rm){st.wish=st.wish.filter(x=>x!==+rm.dataset.wlrm);save();wlRender();return}
- if(t.closest('[data-wlopen]')){$('[data-wl]').hidden=false;typeof fbWl==='function'&&fbWl();return}
+ if(t.closest('[data-wlopen]')){$('[data-wl]').hidden=false;return}
  if(t.closest('[data-wlclose]')){$('[data-wl]').hidden=true;return}
  const wc=t.closest('[data-wlcart]');if(wc){const i=+wc.dataset.wlcart;if(!st.cart.includes(i))st.cart.push(i);save();wlRender();typeof cartR==='function'&&cartR();return}if(t.closest('[data-wlall]')){st.wish.forEach(i=>{if(!st.cart.includes(i))st.cart.push(i)});save();wlRender();typeof cartR==='function'&&cartR();return}
  const lp=t.closest('[data-lp]');if(lp){e.preventDefault();e.stopPropagation();lbClose();$('[data-wl]').hidden=true;const i=+lp.dataset.lp,w=PRODS[i][6]==='b'?'bali':'maroc',same=location.hash==='#'+w;if(!same)location.hash='#'+w;setTimeout(()=>{view(w,'prod',i);scrollTo(0,0)},same?0:80)}},true);
@@ -1434,36 +1412,11 @@ function catInit(r){const draw=()=>{const [n,h]=catCards();r.querySelector('[dat
 
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-club]');if(!f)return;e.preventDefault();f.outerHTML='<p class="clubok">תודה! נעדכן אותך במייל. ✓</p>'});
 
-/* ===== per-element feedback: liked / didn't like + note ===== */
-st.fb=st.fb||{};
-var FBNAME={fhero:'תמונת הפתיחה',glede:'מפת העולמות',wsl:'הסליידר של העולמות',gdeps:'אריחי הקטגוריות',gfull:'הבאנר "כל פריט מגיע עם הדרך שעשה"',gnew:'נבחרים וחדשים',spread:'פריטים בפריסה גדולה',gband:'באנר עבודת יד',story:'הסיפור של ADONIT HOME',hero:'תמונת הפתיחה',look:'גלריית ההשראה',cban:'באנר הקטגוריה',cbar:'הסינון והמיון',cgrid:'רשת המוצרים'};
-var PGN={gallery:'גלריה',maroc:'מרוקו',bali:'באלי'};
-var esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function fbBar(k,name){const f=st.fb[k]||{};return `<div class="fb" data-fbk="${k}" data-fbname="${esc(name)}"><span class="fbq">מה דעתך על <b>${esc(name.split(' · ').pop())}</b>?</span><span class="fbb"><button type="button" data-fbv="y" aria-pressed="${f.v==='y'}"><i></i>אהבתי</button><button type="button" data-fbv="n" aria-pressed="${f.v==='n'}"><i></i>לא אהבתי</button><button type="button" class="fbc" data-fbc aria-pressed="${!!f.t}">הערה</button></span><textarea data-fbt ${f.t?'':'hidden'} placeholder="מה היית משנה או מוסיף? (לא חובה)">${esc(f.t||'')}</textarea></div>`}
-function fbAfter(el,k,name){if(!el||!el.offsetHeight)return;const n=el.nextElementSibling;if(n&&n.classList.contains('fb'))n.remove();el.insertAdjacentHTML('afterend',fbBar(k,name))}
-function fbInit(r,v,i){if(!r||!window.FBNAME)return;const pid=r.id;r.querySelectorAll('.fb').forEach(x=>{if(!x.closest('[data-view]:not([hidden])'))x.remove()});
- if(v==='home'){r.querySelectorAll('[data-view=home]>*').forEach(el=>{const id=el.id||el.classList[0]||'';if(!FBNAME[id]||el.offsetHeight<150)return;fbAfter(el,pid+'/'+id,PGN[pid]+' · '+FBNAME[id])})}
- if(v==='cat'){const c=r.querySelector('[data-view=cat]');['cban','cgrid'].forEach(id=>fbAfter(c.querySelector('.'+id),'cat/'+id,'קטגוריית קרמיקה · '+FBNAME[id]))}
- if(v==='prod'){const pv=r.querySelector('[data-view=prod]'),el=pv.firstElementChild,pr=PRODS[i||0];if(el&&pr)fbAfter(el,'prod/'+pr[3],'עמוד מוצר · '+pr[0])}
- fbCount();setTimeout(()=>typeof buildTrails==='function'&&buildTrails(),80)}
-function fbWl(){const w=$('[data-wl]');if(!w||w.querySelector('.fb'))return;w.querySelector('.wlf').insertAdjacentHTML('beforeend',fbBar('wl','רשימת המשאלות'))}
-function fbCount(){const n=Object.values(st.fb).filter(f=>f.v||f.t).length;$$('[data-fbcount]').forEach(b=>{b.textContent=n?'('+n+')':''});const g=$('.gsend');g&&g.classList.toggle('has',!!n)}
-function fbSet(bar,patch){const k=bar.dataset.fbk;const f=st.fb[k]=Object.assign(st.fb[k]||{},patch,{n:bar.dataset.fbname});const it={k,n:f.n,v:f.v||'',t:f.t||''};if(!f.v&&!f.t)delete st.fb[k];save();fbCount();syncQ(it);fbSaved(bar)}
-document.addEventListener('click',e=>{const t=e.target;const b=t.closest('[data-fbv]');if(b){e.preventDefault();e.stopPropagation();const bar=b.closest('.fb'),on=b.getAttribute('aria-pressed')!=='true';bar.querySelectorAll('[data-fbv]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));fbSet(bar,{v:on?b.dataset.fbv:''});if(on&&b.dataset.fbv==='n'){const ta=bar.querySelector('[data-fbt]');ta.hidden=false;bar.querySelector('[data-fbc]').setAttribute('aria-pressed',true)}return}
- const c=t.closest('[data-fbc]');if(c){e.preventDefault();e.stopPropagation();const ta=c.closest('.fb').querySelector('[data-fbt]');ta.hidden=!ta.hidden;c.setAttribute('aria-pressed',!ta.hidden);if(!ta.hidden)ta.focus();return}
- if(t.closest('[data-fbhx]')){st.hint2=1;save();$('[data-fbhint]').hidden=true}},true);
-document.addEventListener('input',e=>{const ta=e.target.closest('[data-fbt]');if(ta)fbSet(ta.closest('.fb'),{t:ta.value.trim()})});
-function fbList(v){return Object.values(st.fb).filter(f=>f.v===v).map(f=>f.n)}
-function fbTxt(){const y=fbList('y'),n=fbList('n'),t=Object.values(st.fb).filter(f=>f.t);let o=`אהבתי: ${y.join(' | ')||'-'}\nלא אהבתי: ${n.join(' | ')||'-'}`;if(t.length)o+='\nהערות לפי חלקים:\n'+t.map(f=>`• ${f.n}: ${f.t}`).join('\n');return o}
-function fbHTML(){const y=fbList('y'),n=fbList('n'),t=Object.values(st.fb).filter(f=>f.t);if(!y.length&&!n.length&&!t.length)return 'עוד לא סימנתם כלום. אפשר לחזור לעמודים ולסמן "אהבתי" או "לא אהבתי" מתחת לכל חלק.';
- return `<span class="fbs"><b>אהבתי (${y.length})</b>${y.map(esc).join('<br>')||'-'}</span><span class="fbs"><b>לא אהבתי (${n.length})</b>${n.map(esc).join('<br>')||'-'}</span>${t.length?`<span class="fbs"><b>הערות</b>${t.map(f=>esc(f.n)+': '+esc(f.t)).join('<br>')}</span>`:''}`}
-$('[data-fbhint]').hidden=!!st.hint2;fbCount();
-
 /* ===== links that are not built yet: say so ===== */
 const SOONMSG=[[/חיפוש/,'החיפוש יעבוד בגרסה הבאה.'],[/החשבון/,'אזור החשבון ייבנה בהמשך.'],[/^סל/,'עמוד הסל והתשלום ייבנו בהמשך. בינתיים הפריטים נשמרים בסל.'],[/האומנים/,'עמוד האומנים ייבנה בהמשך.']];
 let soonT;function soon(m){let t=$('.soon');if(!t){t=document.createElement('div');t.className='soon';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(soonT);soonT=setTimeout(()=>t.classList.remove('on'),2600)}
 const LIVE=['gallery','maroc','bali','send',''];
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.id||a.closest('form,.fb,[data-wl],[data-lb],.guide'))return;
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.id||a.closest('form,[data-wl],[data-lb],.guide'))return;
  const h=a.getAttribute('href');const hashOk=h&&h.startsWith('#')&&LIVE.includes(h.slice(1));const ext=h&&!h.startsWith('#');
  const data=[...a.attributes].some(x=>x.name.startsWith('data-')&&x.name!=='data-ci');
  if(hashOk||ext||data)return;
@@ -1479,10 +1432,9 @@ function syncFlush(beacon){if(!FB_URL)return;const items=Object.values(SQ);if(!i
  if(beacon&&navigator.sendBeacon){navigator.sendBeacon(FB_URL,new Blob([body],{type:'text/plain'}));return}
  fetch(FB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}
 addEventListener('pagehide',()=>syncFlush(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)syncFlush(true)});
-function fbSaved(bar){if(!FB_URL||!bar)return;let m=bar.querySelector('.fbok');if(!m){m=document.createElement('small');m.className='fbok';bar.appendChild(m)}m.textContent='נשמר ✓';m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),1800)}
 // the general form on the send page goes to the sheet too
 $('#send').addEventListener('input',e=>{if(!FB_URL)return;const id=e.target.id;if(id==='good')syncQ({k:'general/good',n:'כללי · מה עובד',v:'',t:e.target.value.trim()});if(id==='change')syncQ({k:'general/change',n:'כללי · מה לשנות',v:'',t:e.target.value.trim()});if(id==='nm')syncQ({k:'general/name',n:'כללי · שם',v:'',t:''})});
-if(FB_URL){$$('[data-autonote]').forEach(x=>x.textContent='הכול נשמר ומגיע אלינו אוטומטית, אין צורך לשלוח.');$('[data-autosave]').hidden=false}
+if(FB_URL){$('[data-autosave]').hidden=false}
 
 /* opening video: colorful souk (Pexels, free licence) */
 (function(){const v=$('#fhvid');if(!v)return;const m=matchMedia('(max-width:860px)').matches?'m':'d';v.poster=`img/video/souk-${m}.jpg`;v.src=`img/video/souk-${m}.mp4`;v.muted=true;const go=()=>v.play().catch(()=>{});v.addEventListener('canplay',()=>{v.classList.add('on');go()},{once:true});go()})();
